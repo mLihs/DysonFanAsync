@@ -356,6 +356,24 @@ void testAddValidation() {
   CHECK(si.port == 1883);
 }
 
+void testSetIp() {
+  Rig r;
+  r.addAndConnect(0);
+  const size_t sentBefore = r.t.sent[0].size();
+  CHECK(r.c.setIp(0, 0x0100A8C0u));  // same address: no-op
+  CHECK(r.t.closes[0] == 0);
+  CHECK(r.c.setIp(0, 0x0200A8C0u));
+  CHECK(r.t.sent[0].size() == sentBefore + 1 && r.t.sent[0].back()[0] == 0xE0);  // DISCONNECT
+  CHECK(r.t.closes[0] == 1);
+  SlotInfo si;
+  CHECK(r.c.info(0, si) && !si.ready && si.ip == 0x0200A8C0u);
+  CHECK(std::strcmp(si.serial, kSerial) == 0 && std::strcmp(si.product, "438E") == 0);
+  CHECK(!r.c.setIp(0, 0));
+  CHECK(!r.c.setIp(1, 0x0300A8C0u));  // unused slot
+  CHECK(r.c.discover(0x01, 5000));
+  CHECK(r.t.opens[0] == 2);
+}
+
 }  // namespace
 
 int main() {
@@ -372,6 +390,7 @@ int main() {
   testKeepalive();
   testSleepAndRemoveSendDisconnect();
   testAddValidation();
+  testSetIp();
   std::puts("dyson_core_test: ok");
   return 0;
 }

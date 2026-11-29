@@ -34,6 +34,8 @@ Percent → stage: 0 = off, else `ceil(pct/10)` clamped to 1..10. The same stage
 is not re-sent while the fan is known to be on (the group reports it ok at once).
 
 No auto-reconnect: on `FAN_ERROR` call `discover(mask)` or `handshake(i)`.
+After an IP change (e.g. found again via mDNS) `setIp(i, ip)` keeps serial,
+product type and credential, closes an open session; then `discover(mask)`.
 `prepareForSleep()` / `end()` send MQTT DISCONNECT.
 
 ## Tests

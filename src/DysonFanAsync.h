@@ -16,9 +16,9 @@
 #include <Arduino.h>
 #include <FanCommon.h>
 
-#define DYSON_FAN_ASYNC_VERSION "0.1.0"
+#define DYSON_FAN_ASYNC_VERSION "0.2.0"
 #define DYSON_FAN_ASYNC_VERSION_MAJOR 0
-#define DYSON_FAN_ASYNC_VERSION_MINOR 1
+#define DYSON_FAN_ASYNC_VERSION_MINOR 2
 #define DYSON_FAN_ASYNC_VERSION_PATCH 0
 
 struct DysonFanInfo {
@@ -46,6 +46,8 @@ void clear();
 bool add(uint8_t index, const char* ipStr, const char* serial, const char* productType,
          const char* credential, uint16_t port = 1883);
 bool remove(uint8_t index);
+/** New IP for a used slot (serial, product type, credential kept); closes an open session. Then discover(). */
+bool setIp(uint8_t index, const char* ipStr);
 FanMask used();
 bool info(uint8_t index, DysonFanInfo& out);
 

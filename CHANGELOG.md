@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- `setIp(index, ip)`: new address for a used slot; serial, product type and credential stay, an open session gets MQTT DISCONNECT and is closed; then `discover()`. For IP recovery (mDNS / router DNS) in Homewind. Host test `testSetIp`.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

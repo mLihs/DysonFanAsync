@@ -75,6 +75,8 @@ class Core {
   bool add(uint8_t i, uint32_t ip, uint16_t port, const char* serial,
            const char* product, const char* cred);
   bool remove(uint8_t i);
+  /** New address for a used slot (credentials kept); an open session is closed first. */
+  bool setIp(uint8_t i, uint32_t ip);
   FanMask used() const;
   bool info(uint8_t i, SlotInfo& out) const;
 

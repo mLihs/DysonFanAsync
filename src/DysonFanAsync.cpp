@@ -156,6 +156,11 @@ bool add(uint8_t index, const char* ipStr, const char* serial, const char* produ
 bool remove(uint8_t index) {
   return gCore && gCore->remove(index);
 }
+bool setIp(uint8_t index, const char* ipStr) {
+  IPAddress ip;
+  if (!gCore || !ipStr || !ip.fromString(ipStr)) return false;
+  return gCore->setIp(index, static_cast<uint32_t>(ip));
+}
 
 FanMask used() {
   return gCore ? gCore->used() : static_cast<FanMask>(0);

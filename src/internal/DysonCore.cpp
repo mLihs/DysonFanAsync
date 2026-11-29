@@ -133,6 +133,19 @@ bool Core::remove(uint8_t i) {
   return true;
 }
 
+bool Core::setIp(uint8_t i, uint32_t ip) {
+  if (i >= FAN_MAX_SLOTS || !_slots[i].used || ip == 0) return false;
+  Slot& s = _slots[i];
+  if (s.ip == ip) return true;
+  if (s.conn == Conn::Ready) {
+    uint8_t pkt[2];
+    sendRaw(i, pkt, dysonmqtt::buildDisconnect(pkt, sizeof(pkt)));
+  }
+  closeSlot(i, s.lastError, false);
+  s.ip = ip;
+  return true;
+}
+
 FanMask Core::used() const {
   FanMask m = 0;
   for (uint8_t i = 0; i < FAN_MAX_SLOTS; ++i) {
