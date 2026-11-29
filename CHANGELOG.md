@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-11-29
+
+### Changed
+- ON and speed commands also send `"oson":"OFF"` (oscillation off) in the same STATE-SET, like `auto` OFF; no extra message. OFF is unchanged.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

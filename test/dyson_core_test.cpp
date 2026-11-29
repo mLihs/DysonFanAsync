@@ -124,11 +124,12 @@ void testCodecAndMapping() {
 
   char js[192];
   CHECK(buildStateSet(js, sizeof(js), 5, false));
-  CHECK(std::strstr(js, "\"fpwr\":\"ON\",\"auto\":\"OFF\",\"fnsp\":\"0005\"}}"));
+  CHECK(std::strstr(js, "\"fpwr\":\"ON\",\"auto\":\"OFF\",\"oson\":\"OFF\",\"fnsp\":\"0005\"}}"));
   CHECK(buildStateSet(js, sizeof(js), 0, false));
   CHECK(std::strstr(js, "\"fpwr\":\"OFF\""));
+  CHECK(!std::strstr(js, "oson"));
   CHECK(buildStateSet(js, sizeof(js), 1, true));
-  CHECK(!std::strstr(js, "fnsp"));
+  CHECK(!std::strstr(js, "fnsp") && std::strstr(js, "\"oson\":\"OFF\""));
   CHECK(buildStateSet(js, 20, 5, false) == 0);
 }
 

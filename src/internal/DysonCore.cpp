@@ -22,9 +22,9 @@ size_t buildStateSet(char* out, size_t cap, uint8_t stage, bool powerOnly) {
   if (stage == 0) {
     n = snprintf(out, cap, "%s\"fpwr\":\"OFF\",\"auto\":\"OFF\"}}", kHead);
   } else if (powerOnly) {
-    n = snprintf(out, cap, "%s\"fpwr\":\"ON\",\"auto\":\"OFF\"}}", kHead);
+    n = snprintf(out, cap, "%s\"fpwr\":\"ON\",\"auto\":\"OFF\",\"oson\":\"OFF\"}}", kHead);
   } else {
-    n = snprintf(out, cap, "%s\"fpwr\":\"ON\",\"auto\":\"OFF\",\"fnsp\":\"%04u\"}}", kHead,
+    n = snprintf(out, cap, "%s\"fpwr\":\"ON\",\"auto\":\"OFF\",\"oson\":\"OFF\",\"fnsp\":\"%04u\"}}", kHead,
                  static_cast<unsigned>(stage));
   }
   return (n > 0 && static_cast<size_t>(n) < cap) ? static_cast<size_t>(n) : 0;

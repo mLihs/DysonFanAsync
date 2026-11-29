@@ -16,9 +16,9 @@
 #include <Arduino.h>
 #include <FanCommon.h>
 
-#define DYSON_FAN_ASYNC_VERSION "0.2.0"
+#define DYSON_FAN_ASYNC_VERSION "0.3.0"
 #define DYSON_FAN_ASYNC_VERSION_MAJOR 0
-#define DYSON_FAN_ASYNC_VERSION_MINOR 2
+#define DYSON_FAN_ASYNC_VERSION_MINOR 3
 #define DYSON_FAN_ASYNC_VERSION_PATCH 0
 
 struct DysonFanInfo {
