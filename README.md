@@ -1,5 +1,7 @@
 # DysonFanAsync
 
+Version **0.3.0** (requires FanCommon 1.0.0).
+
 Non-blocking control of Dyson Wi-Fi fans over the fan's local MQTT broker
 (TCP 1883, no TLS, no cloud at runtime). ESP32 + AsyncTCP. Same API shape as
 `SmartMiFanAsync`; shared types and the work arena come from `FanCommon`.
